@@ -1,0 +1,6 @@
+reportlab>=4,<6
+types-reportlab
+flake8
+isort
+autopep8
+mypy

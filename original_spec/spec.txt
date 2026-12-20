@@ -1,0 +1,50 @@
+write a python script.
+
+python script is only one file, but written to be clear and maintainable.
+
+also write a requirements.txt for pip requirements. keep the requirements.txt minimal and flexible (by flexible meaning that we don't pin to exact patch version of any dependency).
+
+don't add code comments nor doc comments, but instead write code that is "self documenting."
+
+keep the script simple. do not support extra features not mentioned here.
+
+when in doubt, hardcode a named constant rather than adding a function for dynamic computation.
+
+program inputs are yyyy-mm string tokens, 1 or more, all in the form 2026-01 or 1999-03 (yyyy-mm).
+
+we will use a concept "weeks_count_in_month" which is NOT just days in month divided by 7.
+
+"weeks_count_in_month" is the count of rows in a western gregorian calendar for the given month, given that our week will always start with sunday.
+
+for each yyyy-mm input, the output is one pdf file.
+
+even though my example pdf files use embedded PNG or embedded JPEG images, this script should use drawing primitives so the PDF is smaller size on disk.
+
+examples are side-by-side next to this spec file: 08Aug_w_july.pdf  09Sept_w_aug.pdf  10oct_w_sept.pdf  11nov_w_oct.pdf  12dec_w_nov.pdf  13jan2027_w_dec.pdf  July_w_june.pdf  June_w_may.pdf
+
+for each yyyy-mm input, the single-page pdf should feature, from top to bottom:
+
+- a title of the prior month and year (one month prior to the yyyy-mm given), written as the whole word, like "September 1999"
+- the final/last 3 "weeks_in_month" rows of that prior month and year
+- the title of the given yyyy-mm, written as the whole word, like "October 1999"
+- the full month calendar of the given yyyy-mm
+
+The page is 8.5 x 11 inches ("letter" size). this is to be hardcoded.
+
+All title font should be equal (neither month should have a smaller font)
+
+Please hardcode constant font sizes that work for all months in the year. Choose a size and hardcode it. don't make it dynamic based on any part of input.
+
+Please hardcode constant font sizes for title font, for font for numbering the day cells, and for font used for the header rows labeling day name ("SUN, MON" etc).
+
+Every "cell" on the page (where a cell represents one day) should be equal size to every other cell.
+
+Row height can be dynamic, because for any given yyyy-mm input, we may need 7 calendar rows (plus day name headers) or we may need 8 calendar rows.
+
+In any given page, all week rows should be the same height as all other week rows on the page.
+
+Row height (and spacing between the two month portions) can be dynamic to maximize vertical use of the pdf page.
+
+Maximize use of the page but keep 0.5 inch margin on all sides (top, bottom, left, right).
+
+page background is white. the only other colors to use are black (for all grid lines and text) and '#aaaaaa' (used for cells that are devoid of a date number). hardcode '#aaaaaa' so we can edit it later.
